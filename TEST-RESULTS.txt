@@ -1,0 +1,35 @@
+$ python -m pytest -v -p no:cacheprovider
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/gqap-muse/muse-work/pool-products-2026-12-27/g1/venv/bin/python
+rootdir: /home/gqap-muse/muse-work/pool-products-2026-12-27/g1/product/examples/langgraph-buyer-quickstart
+plugins: langsmith-0.18.3, anyio-4.16.0
+collecting ... collected 26 items
+
+test_buyer.py::test_purchase_at_both_limits PASSED                       [  3%]
+test_buyer.py::test_above_max_price_even_with_enough_budget PASSED       [  7%]
+test_buyer.py::test_over_budget_even_below_max_price PASSED              [ 11%]
+test_buyer.py::test_invalid_limits[-1-300] PASSED                        [ 15%]
+test_buyer.py::test_invalid_limits[500--1] PASSED                        [ 19%]
+test_buyer.py::test_invalid_limits[500-nan] PASSED                       [ 23%]
+test_buyer.py::test_unknown_item PASSED                                  [ 26%]
+test_buyer.py::test_invalid_challenge_field[status-200-status] PASSED    [ 30%]
+test_buyer.py::test_invalid_challenge_field[status-402-status] PASSED    [ 34%]
+test_buyer.py::test_invalid_challenge_field[status-402.0-status] PASSED  [ 38%]
+test_buyer.py::test_invalid_challenge_field[item_id-trail-guide-item_id] PASSED [ 42%]
+test_buyer.py::test_invalid_challenge_field[currency-EUR-currency] PASSED [ 46%]
+test_buyer.py::test_invalid_challenge_field[amount_cents-250-amount_cents] PASSED [ 50%]
+test_buyer.py::test_invalid_challenge_field[amount_cents-None-amount_cents] PASSED [ 53%]
+test_buyer.py::test_invalid_challenge_field[amount_cents--1-amount_cents] PASSED [ 57%]
+test_buyer.py::test_invalid_challenge_field[amount_cents-True-amount_cents] PASSED [ 61%]
+test_buyer.py::test_invalid_challenge_field[amount_cents-250.5-amount_cents] PASSED [ 65%]
+test_buyer.py::test_invalid_challenge_field[amount_cents-nan-amount_cents] PASSED [ 69%]
+test_buyer.py::test_invalid_challenge_field[amount_cents-249-catalog price] PASSED [ 73%]
+test_buyer.py::test_missing_challenge_field[status] PASSED               [ 76%]
+test_buyer.py::test_missing_challenge_field[item_id] PASSED              [ 80%]
+test_buyer.py::test_missing_challenge_field[amount_cents] PASSED         [ 84%]
+test_buyer.py::test_missing_challenge_field[currency] PASSED             [ 88%]
+test_buyer.py::test_invalid_challenge_shape[None] PASSED                 [ 92%]
+test_buyer.py::test_invalid_challenge_shape[Payment Required] PASSED     [ 96%]
+test_buyer.py::test_invalid_challenge_shape[response2] PASSED            [100%]
+
+============================== 26 passed in 0.52s ==============================
