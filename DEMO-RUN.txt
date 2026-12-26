@@ -1,0 +1,17 @@
+$ python buyer.py
+discover   city-map  {"price_cents": 250, "currency": "USD"}
+check_402  {"status": 402, "item_id": "city-map", "amount_cents": 250, "currency": "USD"}
+decide     accepted  (Valid challenge within both limits)
+receipt    {"stub": true, "item_id": "city-map", "amount_cents": 250, "currency": "USD"}
+
+$ python buyer.py trail-guide --budget-cents 1000
+discover   trail-guide  {"price_cents": 750, "currency": "USD"}
+check_402  {"status": 402, "item_id": "trail-guide", "amount_cents": 750, "currency": "USD"}
+decide     refused  (Above maximum price)
+receipt    null
+
+$ python buyer.py city-map --budget-cents 249
+discover   city-map  {"price_cents": 250, "currency": "USD"}
+check_402  {"status": 402, "item_id": "city-map", "amount_cents": 250, "currency": "USD"}
+decide     refused  (Over budget)
+receipt    null
